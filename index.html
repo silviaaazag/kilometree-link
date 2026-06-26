@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>KILOMETREE</title>
+    
+    <!-- PWA Meta Tags per iPhone -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="KILOMETREE" />
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌳</text></svg>" />
+    
+    <!-- PWA per Android -->
+    <link rel="manifest" href="data:application/json,{'name':'KILOMETREE','short_name':'KILOMETREE','start_url':'/','display':'standalone','background_color':'#5b6e46','theme_color':'#5b6e46','icons':[{'src':'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌳</text></svg>','sizes':'192x192','type':'image/svg+xml'}]}" />
+    
+    <style>
+        /* ============================
+           STILE PAGINA DI INSTALLAZIONE
+           ============================ */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+            color: #f7dfcb;
+            text-align: center;
+        }
+        
+        /* SFONDO: verde scuro per installazione, verde app per app */
+        body.install-mode {
+            background-color: #5b6e46;
+            background-image: radial-gradient(circle at 20% 30%, rgba(255, 215, 175, 0.04) 0%, transparent 40%);
+        }
+        
+        body.app-mode {
+            background-color: #1b3a2b;
+            padding: 0;
+        }
+        
+        /* ============================
+           PAGINA DI INSTALLAZIONE
+           ============================ */
+        .install-container {
+            max-width: 380px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 8px 0 16px;
+        }
+        
+        .logo-card {
+            width: 120px;
+            height: 120px;
+            background-color: #f7dfcb;
+            border-radius: 28px;
+            border: 3px solid #f2ab55;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2), 0 0 0 2px rgba(242, 171, 85, 0.25);
+            overflow: hidden;
+        }
+        
+        .logo-card span {
+            font-size: 64px;
+        }
+        
+        .install-container h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 4px;
+            color: #f7dfcb;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        }
+        
+        .subhead {
+            font-size: 1.1rem;
+            font-weight: 400;
+            opacity: 0.92;
+            margin-bottom: 32px;
+            letter-spacing: 0.5px;
+            background: rgba(255, 215, 175, 0.07);
+            padding: 8px 22px;
+            border-radius: 40px;
+            backdrop-filter: blur(2px);
+            display: inline-block;
+            border: 1px solid rgba(242, 171, 85, 0.08);
+        }
+        
+        .steps {
+            width: 100%;
+            max-width: 320px;
+            text-align: left;
+            margin-bottom: 28px;
+            background: rgba(247, 223, 203, 0.04);
+            padding: 20px 20px 12px 20px;
+            border-radius: 32px;
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(242, 171, 85, 0.12);
+        }
+        
+        .step {
+            margin-bottom: 24px;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            line-height: 1.5;
+            font-size: 1.05rem;
+        }
+        
+        .step:last-child { margin-bottom: 6px; }
+        
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #f2ab55;
+            color: #3d4f2e;
+            font-weight: 700;
+            font-size: 0.85rem;
+            min-width: 26px;
+            height: 26px;
+            border-radius: 30px;
+            padding: 0 2px;
+            flex-shrink: 0;
+            margin-top: 2px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+        }
+        
+        .step-text { flex: 1; }
+        .bold { font-weight: 700; color: #fce9d8; }
+        
+        .share-icon-symbol {
+            display: inline-block;
+            width: 22px;
+            height: 22px;
+            border: 2px solid #f7dfcb;
+            border-radius: 6px;
+            position: relative;
+            vertical-align: middle;
+            margin: 0 4px;
+            background: rgba(255, 255, 255, 0.02);
+            box-shadow: 0 0 0 1px rgba(242, 171, 85, 0.15);
+        }
+        
+        .share-icon-symbol::before {
+            content: '↑';
+            position: absolute;
+            top: -7px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 16px;
+            font-weight: 700;
+            color: #f7dfcb;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+        }
+        
+        .arrow-bounce {
+            font-size: 2.4rem;
+            color: #f2ab55;
+            margin-top: 4px;
+            display: inline-block;
+            animation: gentle-bounce 2.2s infinite ease-in-out;
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.12));
+            line-height: 1;
+        }
+        
+        @keyframes gentle-bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .brand-tag {
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            opacity: 0.3;
+            margin-top: 16px;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+        
+        /* Nascondi installazione quando in modalità app */
+        .install-mode .app-content { display: none; }
+        .app-mode .install-content { display: none; }
+        
+        /* ============================
+           APP (ex Streamlit)
+           ============================ */
+        .app-content {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 0 16px 24px 16px;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #e8f5ee;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Header app */
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0 6px;
+        }
+        
+        .app-header .profile-btn {
+            font-size: 20px;
+            background: none;
+            border: none;
+            color: #e8f5ee;
+            cursor: pointer;
+            padding: 4px 8px;
+        }
+        
+        .app-header .logo-text {
+            font-size: 22px;
+            font-weight: 700;
+            color: #e8f5ee;
+            letter-spacing: -0.5px;
+        }
+        
+        .app-header .logo-text span { color: #a8e063; }
+        
+        .app-header .lang-btn {
+            font-size: 14px;
+            background: none;
+            border: none;
+            color: #e8f5ee;
+            cursor: pointer;
+            padding: 4px 8px;
+        }
+        
+        /* Bottom nav */
+        .bottom-nav {
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0 4px;
+            border-top: 1px solid #2d5040;
+            margin-top: auto;
+            background: #1b3a2b;
+            position: sticky;
+            bottom: 0;
+        }
+        
+        .bottom-nav button {
+            background: none;
+            border: none;
+            font-size: 22px;
+            color: #7aaa8a;
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+        
+        .bottom-nav button.active {
+            color: #a8e063;
+            background: rgba(168, 224, 99, 0.15);
+        }
+        
+        /* Pannelli */
+        .panel {
+            display: none;
+            flex: 1;
+            padding: 4px 0 12px;
+        }
+        
+        .panel.active { display: block; }
+        
+        /* Card generica */
+        .card {
+            background: #243d2e;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+        
+        /* Page label */
+        .page-label {
+            margin-bottom: 12px;
+        }
+        
+        .page-label .label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            color: #7aaa8a;
+        }
+        
+        .page-label .title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #e8f5ee;
+        }
+        
+        /* Stats row */
+        .stats-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        
+        .stats-row .stat-box {
+            flex: 1;
+            background: #243d2e;
+            border-radius: 14px;
+            padding: 14px;
+            text-align: center;
+        }
+        
+        .stats-row .stat-box .num {
+            font-size: 22px;
+            font-weight: 700;
+            color: #a8e063;
+        }
+        
+        .stats-row .stat-box .lbl {
+            font-size: 11px;
+            color: #7aaa8a;
+        }
+        
+        /* Feed post */
+        .feed-post {
+            background: #243d2e;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+        
+        .feed-post .post-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .feed-post .post-header .avatar {
+            font-size: 26px;
+            background: #1b3a2b;
+            border-radius: 50%;
+            width: 42px;
+            height: 42px;
+            line-height: 42px;
+            text-align: center;
+        }
+        
+        .feed-post .post-header .name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #e8f5ee;
+        }
+        
+        .feed-post .post-header .time {
+            font-size: 12px;
+            color: #7aaa8a;
+        }
+        
+        .feed-post .post-text {
+            font-size: 14px;
+            color: #e8f5ee;
+            margin: 0 0 10px;
+        }
+        
+        .feed-post .trail-card {
+            background: #2d6e40;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .feed-post .trail-card .trail-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #fff;
+        }
+        
+        .feed-post .trail-card .trail-stats {
+            font-size: 12px;
+            color: rgba(255,255,255,0.8);
+            text-align: right;
+        }
+        
+        .feed-post .post-actions {
+            display: flex;
+            gap: 20px;
+            font-size: 13px;
+            color: #7aaa8a;
+        }
+        
+        /* Trail cards */
+        .trail-item {
+            background: #243d2e;
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            display: flex;
+            gap: 14px;
+            align-items: center;
+        }
+        
+        .trail-item .trail-icon {
+            background: #1b3a2b;
+            border-radius: 12px;
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+        
+        .trail-item .trail-info { flex: 1; }
+        .trail-item .trail-info .name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #e8f5ee;
+        }
+        .trail-item .trail-info .loc {
+            font-size: 12px;
+            color: #7aaa8a;
+            margin: 2px 0;
+        }
+        .trail-item .trail-info .meta {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-top: 4px;
+            flex-wrap: wrap;
+        }
+        .trail-item .trail-info .meta span {
+            font-size: 12px;
+            color: #7aaa8a;
+        }
+        
+        .trail-item .trail-rating {
+            text-align: right;
+            flex-shrink: 0;
+        }
+        .trail-item .trail-rating .stars {
+            font-size: 14px;
+            font-weight: 700;
+            color: #a8e063;
+        }
+        .trail-item .trail-rating .count {
+            font-size: 11px;
+            color: #7aaa8a;
+        }
+        
+        .diff-badge {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 20px;
+        }
+        .diff-e { background: #5a9e3022; color: #5a9e30; }
+        .diff-m { background: #f0a02022; color: #f0a020; }
+        .diff-d { background: #e0403022; color: #e04030; }
+        
+        /* Calendario */
+        .calendar-grid {
+            background: #243d2e;
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .calendar-grid .cal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .calendar-grid .cal-header .month {
+            font-weight: 600;
+            font-size: 15px;
+            color: #e8f5ee;
+        }
+        
+        .calendar-grid .cal-header .nav-btn {
+            background: none;
+            border: none;
+            color: #e8f5ee;
+            font-size: 18px;
+            cursor: pointer;
+            padding: 0 8px;
+        }
+        
+        .calendar-grid .cal-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 2px;
+        }
+        
+        .calendar-grid .cal-days .day-label {
+            text-align: center;
+            font-size: 11px;
+            font-weight: 600;
+            color: #7aaa8a;
+            padding-bottom: 4px;
+        }
+        
+        .calendar-grid .cal-days .day {
+            text-align: center;
+            padding: 4px 0;
+            font-size: 13px;
+            color: #e8f5ee;
+            cursor: pointer;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            line-height: 30px;
+            margin: 0 auto;
+        }
+        
+        .calendar-grid .cal-days .day.selected {
+            background: #a8e063;
+            color: #1b3a2b;
+            font-weight: 700;
+        }
+        
+        .calendar-grid .cal-days .day.today {
+            color: #a8e063;
+            font-weight: 600;
+        }
+        
+        .calendar-grid .cal-days .day.today.selected {
+            color: #1b3a2b;
+        }
+        
+        .calendar-grid .cal-days .day.empty { visibility: hidden; }
+        
+        /* Eventi */
+        .event-item {
+            background: #243d2e;
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 8px;
+            border-left: 4px solid #a8e063;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .event-item .title {
+            font-size: 15px;
+            font-weight: 500;
+            color: #e8f5ee;
+        }
+        
+        .event-item .del-btn {
+            background: none;
+            border: none;
+            color: #7aaa8a;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        /* Chat */
+        .chat-item {
+            background: #243d2e;
+            border-radius: 14px;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .chat-item .avatar {
+            background: #1b3a2b;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            line-height: 44px;
+            text-align: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+        
+        .chat-item .info { flex: 1; }
+        .chat-item .info .name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #e8f5ee;
+        }
+        .chat-item .info .msg {
+            font-size: 12px;
+            color: #7aaa8a;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .chat-item .badge {
+            background: #a8e063;
+            color: #1b3a2b;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            line-height: 20px;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        
+        .chat-item .arrow-btn {
+            background: none;
+            border: none;
+            color: #7aaa8a;
+            font-size: 18px;
+            cursor: pointer;
+            padding: 0 4px;
+        }
+        
+        /* Chat detail */
+        .chat-detail .back-btn {
+            background: none;
+            border: none;
+            color: #a8e063;
+            font-size: 16px;
+            cursor: pointer;
+            padding: 8px 0;
+        }
+        
+        .chat-detail .chat-header {
+            text-align: center;
+            padding: 8px 0 14px;
+        }
+        
+        .chat-detail .chat-header .avatar {
+            font-size: 36px;
+        }
+        
+        .chat-detail .chat-header .name {
+            font-size: 16px;
+            font-weight: 700;
+            color: #e8f5ee;
+        }
+        
+        .chat-detail .msg-bubble {
+            max-width: 75%;
+            padding: 10px 14px;
+            border-radius: 18px;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .chat-detail .msg-bubble.sent {
+            background: #a8e063;
+            color: #1b3a2b;
+            border-radius: 18px 18px 4px 18px;
+            margin-left: auto;
+        }
+        
+        .chat-detail .msg-bubble.received {
+            background: #243d2e;
+            color: #e8f5ee;
+            border-radius: 18px 18px 18px 4px;
+        }
+        
+        .chat-detail .chat-input-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+            position: sticky;
+            bottom: 0;
+            background: #1b3a2b;
+            padding: 8px 0;
+        }
+        
+        .chat-detail .chat-input-row input {
+            flex: 1;
+            background: #243d2e;
+            border: 1px solid #2d5040;
+            border-radius: 12px;
+            padding: 10px 16px;
+            color: #e8f5ee;
+            font-size: 14px;
+            outline: none;
+        }
+        
+        .chat-detail .chat-input-row input::placeholder {
+            color: #7aaa8a;
+        }
+        
+        .chat-detail .chat-input-row button {
+            background: #a8e063;
+            border: none;
+            border-radius: 12px;
+            padding: 10px 16px;
+            color: #1b3a2b;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        
+        /* Profile */
+        .profile-avatar {
+            background: #243d2e;
+            border-radius: 50%;
+            width: 72px;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+        }
+        
+        .profile-name {
+            font-size: 18px;
+            font-weight: 800;
+            color: #e8f5ee;
+            letter-spacing: 1px;
+        }
+        
+        .profile-detail {
+            font-size: 13px;
+            color: #7aaa8a;
+            line-height: 1.7;
+        }
+        
+        .profile-detail b { color: #a8e063; }
+        
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        
+        .profile-grid .grid-card {
+            height: 110px;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 700;
+            font-size: 14px;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        
+        .profile-grid .grid-card:hover { opacity: 0.85; }
+        .profile-grid .grid-card .icon { font-size: 28px; }
+        
+        /* Search tabs */
+        .search-tabs {
+            display: flex;
+            gap: 4px;
+            background: #243d2e;
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 12px;
+        }
+        
+        .search-tabs button {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 10px;
+            color: #7aaa8a;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .search-tabs button.active {
+            background: #1b3a2b;
+            color: #a8e063;
+            font-weight: 600;
+        }
+        
+        .search-result {
+            background: #243d2e;
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .search-result .icon { font-size: 22px; }
+        .search-result .name { font-size: 14px; font-weight: 600; color: #e8f5ee; }
+        .search-result .sub { font-size: 12px; color: #7aaa8a; }
+        
+        /* Prefs */
+        .prefs-level {
+            background: #243d2e;
+            border-radius: 50px;
+            padding: 14px 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 4px;
+        }
+        
+        .prefs-level .label {
+            font-size: 15px;
+            color: #e8f5ee;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        
+        .prefs-level .hikers {
+            display: flex;
+            gap: 2px;
+            font-size: 20px;
+        }
+        
+        .prefs-level .hikers .dim { opacity: 0.3; }
+        
+        .prefs-lv-btns {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 4px;
+            margin-bottom: 8px;
+        }
+        
+        .prefs-lv-btns button {
+            background: #243d2e;
+            border: none;
+            border-radius: 50px;
+            padding: 6px;
+            color: #e8f5ee;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        
+        .prefs-lv-btns button:hover { background: #2d5040; }
+        
+        .prefs-gender-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 8px 0 16px;
+        }
+        
+        .prefs-gender-row .label {
+            background: #243d2e;
+            border-radius: 50px;
+            padding: 14px 22px;
+            font-size: 15px;
+            color: #e8f5ee;
+            font-weight: 500;
+            flex: 1;
+        }
+        
+        .prefs-gender-row .gender-btn {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: none;
+            background: #a8e063;
+            color: #1b3a2b;
+            font-size: 20px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        
+        .prefs-gender-row .gender-btn:hover { opacity: 0.85; }
+        
+        .btn-primary {
+            background: #a8e063;
+            border: none;
+            border-radius: 50px;
+            padding: 14px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #1b3a2b;
+            width: 100%;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        
+        .btn-primary:hover { opacity: 0.85; }
+        
+        /* Search input */
+        .search-input {
+            width: 100%;
+            background: #243d2e;
+            border: 1px solid #2d5040;
+            border-radius: 12px;
+            padding: 10px 16px;
+            color: #e8f5ee;
+            font-size: 14px;
+            outline: none;
+            margin-bottom: 12px;
+        }
+        
+        .search-input::placeholder { color: #7aaa8a; }
+        
+        /* Edit profile */
+        .edit-profile input,
+        .edit-profile textarea {
+            width: 100%;
+            background: #243d2e;
+            border: none;
+            border-radius: 20px;
+            padding: 14px 22px;
+            color: #e8f5ee;
+            font-size: 14px;
+            outline: none;
+            margin-bottom: 10px;
+            font-family: inherit;
+        }
+        
+        .edit-profile textarea {
+            border-radius: 20px;
+            resize: none;
+            min-height: 100px;
+        }
+        
+        .edit-profile input::placeholder,
+        .edit-profile textarea::placeholder { color: #7aaa8a; }
+        
+        .edit-profile .label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #a8e063;
+            margin-bottom: 6px;
+            padding-left: 4px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 480px) {
+            .app-content { padding: 0 12px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ================================================================ -->
+<!-- PAGINA DI INSTALLAZIONE -->
+<!-- ================================================================ -->
+<div id="installContent" class="install-content">
+    <div class="install-container">
+        <div class="logo-card">
+            <span>🌳</span>
+        </div>
+        <h1>KILOMETREE</h1>
+        <p class="subhead">Installa l'app su iPhone</p>
+
+        <div class="steps">
+            <div class="step">
+                <span class="step-number">1</span>
+                <span class="step-text">
+                    Clicca su <span class="bold">Condividi</span>
+                    <span class="share-icon-symbol"></span>
+                    <br />
+                    <span style="font-size:0.9rem; opacity:0.8;">in basso nello schermo.</span>
+                </span>
+            </div>
+            <div class="step">
+                <span class="step-number">2</span>
+                <span class="step-text">
+                    Scorri e scegli <span class="bold">"Aggiungi alla Home"</span>.
+                </span>
+            </div>
+            <div class="step">
+                <span class="step-number">3</span>
+                <span class="step-text">
+                    Tocca <span class="bold">Aggiungi</span> in alto a destra.
+                </span>
+            </div>
+        </div>
+
+        <div class="arrow-bounce">↓</div>
+        <div class="brand-tag">KILOMETREE · passo dopo passo</div>
+    </div>
+</div>
+
+<!-- ================================================================ -->
+<!-- APP (ex Streamlit) -->
+<!-- ================================================================ -->
+<div id="appContent" class="app-content">
+
+    <!-- HEADER -->
+    <div class="app-header">
+        <button class="profile-btn" onclick="navigateTo('profile')">⚙️</button>
+        <div class="logo-text">kilome<span>tree</span></div>
+        <button class="lang-btn" onclick="toggleLang()">🇮🇹 IT</button>
+    </div>
+
+    <!-- PANELS -->
+    <div id="panelSocial" class="panel active">
+        <div class="page-label">
+            <div class="label">COMMUNITY</div>
+            <div class="title">Community</div>
+        </div>
+        <div class="stats-row" id="statsRow">
+            <div class="stat-box"><div class="num" id="totalKm">128</div><div class="lbl">km totali</div></div>
+            <div class="stat-box"><div class="num" id="totalTreks">14</div><div class="lbl">trek</div></div>
+            <div class="stat-box"><div class="num" id="totalFriends">6</div><div class="lbl">amici</div></div>
+        </div>
+        <div id="feedContainer"></div>
+    </div>
+
+    <div id="panelLocation" class="panel">
+        <div class="page-label">
+            <div class="label">PERCORSI</div>
+            <div class="title">Percorsi vicini</div>
+        </div>
+        <div id="trailsContainer"></div>
+    </div>
+
+    <div id="panelCalendar" class="panel">
+        <div class="page-label">
+            <div class="label">CALENDARIO</div>
+            <div class="title" id="calTitle">Calendario</div>
+        </div>
+        <div id="calendarContainer"></div>
+        <div id="eventsContainer"></div>
+    </div>
+
+    <div id="panelSearch" class="panel">
+        <div class="page-label">
+            <div class="label">CERCA</div>
+            <div class="title">Esplora</div>
+        </div>
+        <input class="search-input" id="searchInput" placeholder="Cerca percorsi, persone, eventi..." oninput="doSearch()" />
+        <div class="search-tabs" id="searchTabs">
+            <button class="active" data-tab="trails" onclick="switchSearchTab('trails')">Percorsi</button>
+            <button data-tab="people" onclick="switchSearchTab('people')">Persone</button>
+            <button data-tab="events" onclick="switchSearchTab('events')">Eventi</button>
+        </div>
+        <div id="searchResults"></div>
+    </div>
+
+    <div id="panelChat" class="panel">
+        <div class="page-label">
+            <div class="label">MESSAGGI</div>
+            <div class="title">Messaggi</div>
+        </div>
+        <div id="chatList"></div>
+        <div id="chatDetail" style="display:none;"></div>
+    </div>
+
+    <div id="panelProfile" class="panel">
+        <div class="app-header" style="padding:4px 0 12px;">
+            <button class="profile-btn" onclick="navigateTo('calendar')">←</button>
+            <div class="logo-text">kilome<span>tree</span></div>
+            <button class="lang-btn" onclick="toggleLang()">🇮🇹 IT</button>
+        </div>
+        <div id="profileContainer"></div>
+        <div class="profile-grid" id="profileGrid">
+            <button class="grid-card" style="background:#2d5e40;" onclick="navigateTo('location')">
+                <span class="icon">🗺️</span>I MIEI<br/>PERCORSI
+            </button>
+            <button class="grid-card" style="background:#1e4a58;" onclick="showStats()">
+                <span class="icon">📊</span>LE MIE<br/>STATISTICHE
+            </button>
+            <button class="grid-card" style="background:#3a5e28;" onclick="navigateTo('social')">
+                <span class="icon">👥</span>NUOVE<br/>CONOSCENZE
+            </button>
+            <button class="grid-card" style="background:#2a4068;" onclick="navigateTo('calendar')">
+                <span class="icon">🗓️</span>IL MIO<br/>CALENDARIO
+            </button>
+        </div>
+        <div id="statsPanel" style="display:none;margin-bottom:12px;">
+            <div class="card">
+                <div style="font-weight:700;color:#a8e063;margin-bottom:8px;">LE MIE STATISTICHE</div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                    <div style="flex:1;min-width:80px;background:#1b3a2b;border-radius:12px;padding:12px;text-align:center;">
+                        <div style="font-size:20px;font-weight:700;color:#a8e063;">4.8</div>
+                        <div style="font-size:11px;color:#7aaa8a;">km medi</div>
+                    </div>
+                    <div style="flex:1;min-width:80px;background:#1b3a2b;border-radius:12px;padding:12px;text-align:center;">
+                        <div style="font-size:20px;font-weight:700;color:#a8e063;">380</div>
+                        <div style="font-size:11px;color:#7aaa8a;">kcal</div>
+                    </div>
+                    <div style="flex:1;min-width:80px;background:#1b3a2b;border-radius:12px;padding:12px;text-align:center;">
+                        <div style="font-size:20px;font-weight:700;color:#a8e063;">6.8k</div>
+                        <div style="font-size:11px;color:#7aaa8a;">passi</div>
+                    </div>
+                </div>
+                <button class="btn-primary" style="margin-top:12px;" onclick="document.getElementById('statsPanel').style.display='none'">Chiudi</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="panelPrefs" class="panel">
+        <div class="app-header" style="padding:4px 0 12px;">
+            <button class="profile-btn" onclick="navigateTo('calendar')">←</button>
+            <div class="logo-text">kilome<span>tree</span></div>
+            <button class="lang-btn" onclick="toggleLang()">🇮🇹 IT</button>
+        </div>
+        <div style="text-align:center;margin:16px 0 22px;">
+            <div style="font-size:26px;font-weight:900;color:#a8e063;letter-spacing:1.5px;line-height:1.25;">
+                PREFERENZE PER<br/>I MATCH:
+            </div>
+        </div>
+        <div class="prefs-level">
+            <span class="label">Livello:</span>
+            <span class="hikers" id="hikerDisplay"></span>
+        </div>
+        <div class="prefs-lv-btns" id="lvBtns"></div>
+        <input class="search-input" placeholder="Età:" id="prefsAge" />
+        <input class="search-input" placeholder="Regione:" id="prefsRegion" style="margin-top:8px;" />
+        <div class="prefs-gender-row">
+            <span class="label">Genere:</span>
+            <button class="gender-btn" onclick="setPrefsGender('f')">♀</button>
+            <button class="gender-btn" onclick="setPrefsGender('m')">♂</button>
+            <button class="gender-btn" onclick="setPrefsGender('o')">+</button>
+        </div>
+        <button class="btn-primary" onclick="savePrefs()">Avanti →</button>
+    </div>
+
+    <div id="panelEditProfile" class="panel">
+        <div class="app-header" style="padding:4px 0 12px;">
+            <button class="profile-btn" onclick="navigateTo('profile')">←</button>
+            <div class="logo-text">kilome<span>tree</span></div>
+            <button class="lang-btn" onclick="toggleLang()">🇮🇹 IT</button>
+        </div>
+        <div style="font-size:26px;font-weight:900;color:#a8e063;letter-spacing:2px;margin:8px 0 18px;">
+            MODIFICA IL PROFILO ✏️
+        </div>
+        <div class="edit-profile">
+            <div style="display:flex;gap:16px;align-items:center;margin-bottom:16px;">
+                <div style="background:#243d2e;border-radius:50%;width:80px;height:80px;display:flex;align-items:center;justify-content:center;font-size:40px;">👤</div>
+                <div>
+                    <div style="font-size:18px;font-weight:700;color:#e8f5ee;" id="editNameDisplay">CARLA CARLI</div>
+                    <div style="font-size:14px;color:#a8e063;">♀ 06/07/2006</div>
+                </div>
+            </div>
+            <div class="label">Interessi:</div>
+            <textarea id="editInteressi" placeholder="Es: Trekking, Montagna, Corsa...">Calcio, Bowling</textarea>
+            <div class="label">Biografia:</div>
+            <textarea id="editBio" placeholder="Parla di te...">Ciao! Amo la montagna 🟢</textarea>
+            <div class="label">Regione:</div>
+            <input id="editRegione" placeholder="Es: Trentino" value="Trentino" />
+            <button class="btn-primary" style="margin-top:12px;" onclick="saveEditProfile()">Avanti →</button>
+        </div>
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <div class="bottom-nav">
+        <button class="active" data-panel="social" onclick="switchPanel('social')">👥</button>
+        <button data-panel="location" onclick="switchPanel('location')">📍</button>
+        <button data-panel="calendar" onclick="switchPanel('calendar')">🗓️</button>
+        <button data-panel="search" onclick="switchPanel('search')">🔍</button>
+        <button data-panel="chat" onclick="switchPanel('chat')">💬</button>
+    </div>
+</div>
+
+<script>
+// ================================================================
+// DATI
+// ================================================================
+
+const FEED = [
+    { av: '🧗', name: 'Luca M.', time: '2h fa', col: '#2d6e40', txt: 'Appena tornato dal Monte Resegone! Vista mozzafiato 🌫️', trail: 'Resegone via Morterone', km: '14.2', elev: '1100m', likes: 24, cmt: 7 },
+    { av: '🏃', name: 'Sara V.', time: '5h fa', col: '#1e5e58', txt: 'Sentiero delle Orobie completato! Gambe a pezzi ma ne è valsa 💪', trail: 'Alta Via delle Orobie', km: '22.8', elev: '1850m', likes: 41, cmt: 12 },
+    { av: '🌿', name: 'Marco B.', time: 'ieri', col: '#4a6e28', txt: 'Tramonto sul Brenta. Non servono parole 🌅', trail: 'Rifugio Brentei', km: '9.4', elev: '820m', likes: 67, cmt: 18 },
+];
+
+const TRAILS = [
+    { name: 'Monte Resegone', loc: 'Lecco, LC', km: 14.2, el: 1100, d: 'M', r: 4.7, n: 124, col: '#2d6e40' },
+    { name: 'Sentiero delle Orobie', loc: 'Bergamo, BG', km: 22.8, el: 1850, d: 'D', r: 4.9, n: 87, col: '#1e5e58' },
+    { name: 'Rifugio Brentei', loc: 'Trento, TN', km: 9.4, el: 820, d: 'E', r: 4.5, n: 201, col: '#3a6e28' },
+    { name: 'Val Gardena Tour', loc: 'Bolzano, BZ', km: 18.6, el: 1200, d: 'M', r: 4.8, n: 156, col: '#2a5068' },
+    { name: 'Cima d\'Asta', loc: 'Trento, TN', km: 12.0, el: 1350, d: 'M', r: 4.6, n: 93, col: '#4a5e28' },
+];
+
+const SRCH = {
+    trails: [
+        { i: '🏔️', n: 'Monte Resegone', s: 'Lecco · 14.2 km · Medio' },
+        { i: '🏔️', n: 'Sentiero delle Orobie', s: 'Bergamo · 22.8 km · Difficile' },
+        { i: '🏔️', n: 'Rifugio Brentei', s: 'Trento · 9.4 km · Facile' },
+        { i: '🏔️', n: 'Val Gardena Tour', s: 'Bolzano · 18.6 km · Medio' },
+        { i: '🏔️', n: 'Lago di Braires', s: 'Bolzano · 6.5 km · Facile' },
+    ],
+    people: [
+        { i: '🧗', n: 'Luca Marchetti', s: '128 km · 14 trek' },
+        { i: '🏃', n: 'Sara Valentini', s: '240 km · 28 trek' },
+        { i: '🌿', n: 'Marco Bianchi', s: '89 km · 9 trek' },
+        { i: '🦅', n: 'Chiara Rossi', s: '310 km · 35 trek' },
+    ],
+    events: [
+        { i: '📅', n: 'Trek Dolomiti Group', s: 'Sab 28 giu · 8 partecipanti' },
+        { i: '📅', n: 'Escursione Orobie', s: 'Dom 6 lug · 5 partecipanti' },
+        { i: '📅', n: 'Camminata serale', s: 'Ven 4 lug · 12 partecipanti' },
+    ],
+};
+
+const CHAT_DATA = {
+    'Luca M.': { avatar: '🧗', unread: 1, msgs: [
+        ['loro', 'Ciao! Pronto per sabato?'],
+        ['io', 'Sì! Ci vediamo alle 7 al parcheggio'],
+        ['loro', 'Perfetto, porto io i panini 😄']
+    ]},
+    'Sara V.': { avatar: '🏃', unread: 0, msgs: [
+        ['loro', 'Hai visto il nuovo sentiero sul Resegone?'],
+        ['io', 'Sì! Sembra bellissimo, ci andiamo?'],
+        ['loro', 'Assolutamente! Quando sei libera?']
+    ]},
+    'Marco B.': { avatar: '🌿', unread: 2, msgs: [
+        ['io', 'Come stai dopo il trek di domenica?'],
+        ['loro', 'Gambe a pezzi ma ne è valsa la pena! 😅']
+    ]},
+    'Chiara R.': { avatar: '🦅', unread: 1, msgs: [
+        ['loro', 'Hai voglia di unirti al gruppo Orobie?']
+    ]},
+};
+
+const DIFF_LABELS = { E: 'Facile', M: 'Medio', D: 'Difficile' };
+const DIFF_CLASS = { E: 'diff-e', M: 'diff-m', D: 'diff-d' };
+
+let currentPanel = 'social';
+let currentSearchTab = 'trails';
+let chatOpen = null;
+let prefsLevel = 3;
+let prefsGender = null;
+let profileName = 'CARLA CARLI';
+let selectedDate = new Date();
+let viewYear = new Date().getFullYear();
+let viewMonth = new Date().getMonth() + 1;
+let events = {};
+let lang = 'IT';
+
+// ================================================================
+// DETECT MODE (install vs app)
+// ================================================================
+
+function detectMode() {
+    const isStandalone = window.navigator.standalone === true;
+    const isInIframe = window !== window.top;
+    const isAppMode = isStandalone || isInIframe;
+    
+    if (isAppMode) {
+        document.body.className = 'app-mode';
+        document.getElementById('installContent').style.display = 'none';
+        document.getElementById('appContent').style.display = 'block';
+        initApp();
+    } else {
+        document.body.className = 'install-mode';
+        document.getElementById('installContent').style.display = 'block';
+        document.getElementById('appContent').style.display = 'none';
+    }
+}
+
+// ================================================================
+// APP INIT
+// ================================================================
+
+function initApp() {
+    loadState();
+    renderFeed();
+    renderTrails();
+    renderCalendar();
+    renderEvents();
+    renderChatList();
+    renderProfile();
+    renderPrefs();
+    updateHikers();
+}
+
+// ================================================================
+// STATE (localStorage)
+// ================================================================
+
+function loadState() {
+    try {
+        const saved = localStorage.getItem('kilometree_state');
+        if (saved) {
+            const data = JSON.parse(saved);
+            if (data.events) events = data.events;
+            if (data.profileName) profileName = data.profileName;
+            if (data.prefsLevel) prefsLevel = data.prefsLevel;
+            if (data.prefsGender) prefsGender = data.prefsGender;
+            if (data.lang) lang = data.lang;
+            if (data.selectedDate) selectedDate = new Date(data.selectedDate);
+            if (data.viewYear) viewYear = data.viewYear;
+            if (data.viewMonth) viewMonth = data.viewMonth;
+        }
+    } catch(e) {}
+    
+    // Inizializza events se vuoto
+    const today = new Date();
+    const todayStr = today.toDateString();
+    if (!events[todayStr]) {
+        events[todayStr] = [{ title: 'Trek Dolomiti', color: '#a8e063' }];
+    }
+}
+
+function saveState() {
+    try {
+        const data = {
+            events: events,
+            profileName: profileName,
+            prefsLevel: prefsLevel,
+            prefsGender: prefsGender,
+            lang: lang,
+            selectedDate: selectedDate.toISOString(),
+            viewYear: viewYear,
+            viewMonth: viewMonth,
+        };
+        localStorage.setItem('kilometree_state', JSON.stringify(data));
+    } catch(e) {}
+}
+
+// ================================================================
+// NAVIGATION
+// ================================================================
+
+function switchPanel(panel) {
+    currentPanel = panel;
+    
+    // Nascondi tutti i pannelli
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('panel' + panel.charAt(0).toUpperCase() + panel.slice(1)).classList.add('active');
+    
+    // Aggiorna nav
+    document.querySelectorAll('.bottom-nav button').forEach(b => {
+        b.classList.toggle('active', b.dataset.panel === panel);
+    });
+    
+    // Chiudi chat detail se necessario
+    if (panel !== 'chat') {
+        chatOpen = null;
+        document.getElementById('chatList').style.display = 'block';
+        document.getElementById('chatDetail').style.display = 'none';
+    }
+    
+    // Ricarica contenuti
+    if (panel === 'social') renderFeed();
+    if (panel === 'location') renderTrails();
+    if (panel === 'calendar') { renderCalendar(); renderEvents(); }
+    if (panel === 'chat') renderChatList();
+    if (panel === 'profile') renderProfile();
+}
+
+function navigateTo(target) {
+    const map = {
+        'social': 'social',
+        'location': 'location',
+        'calendar': 'calendar',
+        'search': 'search',
+        'chat': 'chat',
+        'profile': 'profile',
+        'prefs': 'prefs',
+        'edit_profile': 'edit_profile',
+        'stats': 'profile'
+    };
+    const panel = map[target] || 'calendar';
+    
+    if (target === 'prefs') {
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        document.getElementById('panelPrefs').classList.add('active');
+        document.querySelectorAll('.bottom-nav button').forEach(b => b.classList.remove('active'));
+        return;
+    }
+    
+    if (target === 'edit_profile') {
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        document.getElementById('panelEditProfile').classList.add('active');
+        document.querySelectorAll('.bottom-nav button').forEach(b => b.classList.remove('active'));
+        document.getElementById('editNameDisplay').textContent = profileName;
+        return;
+    }
+    
+    if (target === 'stats') {
+        document.getElementById('statsPanel').style.display = 'block';
+        return;
+    }
+    
+    switchPanel(panel);
+}
+
+function showStats() {
+    document.getElementById('statsPanel').style.display = 
+        document.getElementById('statsPanel').style.display === 'none' ? 'block' : 'none';
+}
+
+// ================================================================
+// SOCIAL / FEED
+// ================================================================
+
+function renderFeed() {
+    const container = document.getElementById('feedContainer');
+    container.innerHTML = FEED.map(p => `
+        <div class="feed-post">
+            <div class="post-header">
+                <div class="avatar">${p.av}</div>
+                <div>
+                    <div class="name">${p.name}</div>
+                    <div class="time">${p.time}</div>
+                </div>
+            </div>
+            <div class="post-text">${p.txt}</div>
+            <div class="trail-card" style="background:${p.col};">
+                <div>
+                    <div style="font-size:11px;color:rgba(255,255,255,0.7);">Percorso</div>
+                    <div style="font-size:13px;font-weight:600;color:#fff;">${p.trail}</div>
+                </div>
+                <div style="text-align:right;font-size:12px;color:rgba(255,255,255,0.8);">
+                    ${p.km} km<br/>↑${p.elev}
+                </div>
+            </div>
+            <div class="post-actions">
+                <span>❤️ ${p.likes}</span>
+                <span>💬 ${p.cmt}</span>
+            </div>
+        </div>
+    `).join('');
+}
+
+// ================================================================
+// LOCATION / TRAILS
+// ================================================================
+
+function renderTrails() {
+    const container = document.getElementById('trailsContainer');
+    container.innerHTML = TRAILS.map(t => `
+        <div class="trail-item">
+            <div class="trail-icon" style="background:${t.col};">🏔️</div>
+            <div class="trail-info">
+                <div class="name">${t.name}</div>
+                <div class="loc">📍 ${t.loc}</div>
+                <div class="meta">
+                    <span>${t.km} km · ↑${t.el}m</span>
+                    <span class="diff-badge ${DIFF_CLASS[t.d]}">${DIFF_LABELS[t.d]}</span>
+                </div>
+            </div>
+            <div class="trail-rating">
+                <div class="stars">⭐ ${t.r}</div>
+                <div class="count">${t.n}</div>
+            </div>
+        </div>
+    `).join('');
+}
+
+// ================================================================
+// CALENDAR
+// ================================================================
+
+function renderCalendar() {
+    const container = document.getElementById('calendarContainer');
+    const months = lang === 'IT' 
+        ? ['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre']
+        : ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const days = lang === 'IT' ? ['LUN','MAR','MER','GIO','VEN','SAB','DOM'] : ['SU','MO','TU','WE','TH','FR','SA'];
+    
+    const monthLabel = months[viewMonth - 1];
+    document.getElementById('calTitle').textContent = `${monthLabel} ${viewYear}`;
+    
+    const firstDay = new Date(viewYear, viewMonth - 1, 1).getDay();
+    const daysInMonth = new Date(viewYear, viewMonth, 0).getDate();
+    const today = new Date();
+    const todayStr = today.toDateString();
+    const selStr = selectedDate.toDateString();
+    
+    let html = `
+        <div class="calendar-grid">
+            <div class="cal-header">
+                <button class="nav-btn" onclick="changeMonth(-1)">‹</button>
+                <span class="month">${monthLabel} ${viewYear}</span>
+                <button class="nav-btn" onclick="changeMonth(1)">›</button>
+            </div>
+            <div class="cal-days">
+    `;
+    
+    const ws = lang === 'IT' ? 0 : 6;
+    const offset = (firstDay - ws + 7) % 7;
+    
+    for (let i = 0; i < 7; i++) {
+        html += `<div class="day-label">${days[(i + ws) % 7]}</div>`;
+    }
+    
+    for (let i = 0; i < offset; i++) {
+        html += `<div class="day empty"></div>`;
+    }
+    
+    for (let d = 1; d <= daysInMonth; d++) {
+        const date = new Date(viewYear, viewMonth - 1, d);
+        const dateStr = date.toDateString();
+        const isSel = dateStr === selStr;
+        const isToday = dateStr === todayStr;
+        const hasEvent = events[dateStr] && events[dateStr].length > 0;
+        
+        let cls = 'day';
+        if (isSel) cls += ' selected';
+        if (isToday && !isSel) cls += ' today';
+        
+        html += `<div class="${cls}" onclick="selectDate(${d})">${d}</div>`;
+    }
+    
+    html += `</div></div>`;
+    container.innerHTML = html;
+}
+
+function changeMonth(delta) {
+    viewMonth += delta;
+    if (viewMonth > 12) { viewMonth = 1; viewYear++; }
+    if (viewMonth < 1) { viewMonth = 12; viewYear--; }
+    renderCalendar();
+    renderEvents();
+    saveState();
+}
+
+function selectDate(day) {
+    selectedDate = new Date(viewYear, viewMonth - 1, day);
+    renderCalendar();
+    renderEvents();
+    saveState();
+}
+
+function renderEvents() {
+    const container = document.getElementById('eventsContainer');
+    const months = lang === 'IT' 
+        ? ['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic']
+        : ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const selStr = selectedDate.toDateString();
+    const selEvents = events[selStr] || [];
+    
+    let html = `<div style="font-size:17px;font-weight:700;color:#e8f5ee;margin-bottom:10px;">
+        Eventi del ${selectedDate.getDate()} ${months[selectedDate.getMonth()]}
+    </div>`;
+    
+    if (selEvents.length === 0) {
+        html += `<div class="card" style="text-align:center;color:#7aaa8a;padding:28px 16px;">
+            🗓️<br/>Nessun evento per questa data
+        </div>`;
+    } else {
+        selEvents.forEach((ev, idx) => {
+            html += `
+                <div class="event-item" style="border-left-color:${ev.color || '#a8e063'};">
+                    <span class="title">${ev.title}</span>
+                    <button class="del-btn" onclick="deleteEvent(${idx})">🗑</button>
+                </div>
+            `;
+        });
+    }
+    
+    // Aggiungi evento
+    html += `
+        <div style="display:flex;gap:8px;margin-top:12px;">
+            <input id="newEventInput" placeholder="Nome evento..." style="flex:1;background:#243d2e;border:1px solid #2d5040;border-radius:12px;padding:10px 16px;color:#e8f5ee;font-size:14px;outline:none;" />
+            <button onclick="addEvent()" style="background:#a8e063;border:none;border-radius:12px;padding:10px 16px;color:#1b3a2b;font-weight:700;cursor:pointer;">Aggiungi</button>
+        </div>
+    `;
+    
+    container.innerHTML = html;
+}
+
+function addEvent() {
+    const input = document.getElementById('newEventInput');
+    const title = input.value.trim();
+    if (!title) return;
+    const selStr = selectedDate.toDateString();
+    if (!events[selStr]) events[selStr] = [];
+    const colors = ['#a8e063','#f7b731','#fc5c65','#45aaf2','#fd9644','#a55eea'];
+    const color = colors[events[selStr].length % colors.length];
+    events[selStr].push({ title, color });
+    input.value = '';
+    renderEvents();
+    saveState();
+}
+
+function deleteEvent(idx) {
+    const selStr = selectedDate.toDateString();
+    if (events[selStr]) {
+        events[selStr].splice(idx, 1);
+        if (events[selStr].length === 0) delete events[selStr];
+        renderEvents();
+        renderCalendar();
+        saveState();
+    }
+}
+
+// ================================================================
+// CHAT
+// ================================================================
+
+function renderChatList() {
+    const container = document.getElementById('chatList');
+    container.style.display = 'block';
+    document.getElementById('chatDetail').style.display = 'none';
+    
+    let html = '';
+    for (const [name, data] of Object.entries(CHAT_DATA)) {
+        const lastMsg = data.msgs[data.msgs.length - 1][1];
+        const badge = data.unread > 0 
+            ? `<div class="badge">${data.unread}</div>` 
+            : '';
+        html += `
+            <div class="chat-item">
+                <div class="avatar">${data.avatar}</div>
+                <div class="info">
+                    <div class="name">${name}</div>
+                    <div class="msg">${lastMsg.slice(0, 50)}</div>
+                </div>
+                ${badge}
+                <button class="arrow-btn" onclick="openChat('${name}')">›</button>
+            </div>
+        `;
+    }
+    container.innerHTML = html;
+}
+
+function openChat(name) {
+    chatOpen = name;
+    CHAT_DATA[name].unread = 0;
+    document.getElementById('chatList').style.display = 'none';
+    const detail = document.getElementById('chatDetail');
+    detail.style.display = 'block';
+    
+    const data = CHAT_DATA[name];
+    let html = `
+        <button class="back-btn" onclick="closeChat()">← Indietro</button>
+        <div class="chat-detail">
+            <div class="chat-header">
+                <div class="avatar">${data.avatar}</div>
+                <div class="name">${name}</div>
+            </div>
+    `;
+    
+    data.msgs.forEach(([sender, msg]) => {
+        const cls = sender === 'io' ? 'sent' : 'received';
+        const align = sender === 'io' ? 'style="margin-left:auto;"' : '';
+        html += `<div class="msg-bubble ${cls}" ${align}>${msg}</div>`;
+    });
+    
+    html += `
+            <div class="chat-input-row">
+                <input id="chatInput" placeholder="Scrivi un messaggio..." />
+                <button onclick="sendChatMessage()">➤</button>
+            </div>
+        </div>
+    `;
+    detail.innerHTML = html;
+    
+    // Scroll in basso
+    detail.scrollTop = detail.scrollHeight;
+}
+
+function closeChat() {
+    chatOpen = null;
+    renderChatList();
+}
+
+function sendChatMessage() {
+    const input = document.getElementById('chatInput');
+    const msg = input.value.trim();
+    if (!msg || !chatOpen) return;
+    CHAT_DATA[chatOpen].msgs.push(['io', msg]);
+    input.value = '';
+    openChat(chatOpen);
+}
+
+// ================================================================
+// SEARCH
+// ================================================================
+
+function switchSearchTab(tab) {
+    currentSearchTab = tab;
+    document.querySelectorAll('.search-tabs button').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tab);
+    });
+    doSearch();
+}
+
+function doSearch() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    const data = SRCH[currentSearchTab] || [];
+    const filtered = q ? data.filter(item => item.n.toLowerCase().includes(q)) : data;
+    
+    const container = document.getElementById('searchResults');
+    if (filtered.length === 0) {
+        container.innerHTML = `<div style="color:#7aaa8a;text-align:center;padding:24px;">Nessun risultato</div>`;
+        return;
+    }
+    container.innerHTML = filtered.map(item => `
+        <div class="search-result">
+            <span class="icon">${item.i}</span>
+            <div>
+                <div class="name">${item.n}</div>
+                <div class="sub">${item.s}</div>
+            </div>
+        </div>
+    `).join('');
+}
+
+// ================================================================
+// PROFILE
+// ================================================================
+
+function renderProfile() {
+    const container = document.getElementById('profileContainer');
+    container.innerHTML = `
+        <div style="display:flex;gap:16px;align-items:center;margin-bottom:12px;">
+            <div class="profile-avatar">👤</div>
+            <div>
+                <div class="profile-name">${profileName}</div>
+                <div class="profile-detail">
+                    <b>Età:</b> 23 &nbsp;&nbsp; <b>Genere:</b> Femmina<br/>
+                    <b>Regione:</b> Trentino<br/>
+                    <b>Interessi:</b> Calcio, Bowling
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <div style="font-size:13px;font-weight:600;color:#a8e063;margin-bottom:4px;">Biografia:</div>
+            <div style="font-size:13px;color:#e8f5ee;">Ciao! Amo la montagna 🟢</div>
+        </div>
+        <div style="display:flex;gap:12px;margin:8px 0 4px;">
+            <div style="flex:1;text-align:center;background:#243d2e;border-radius:12px;padding:12px;">
+                <div style="font-size:11px;color:#7aaa8a;">Amici:</div>
+                <div style="font-size:26px;font-weight:800;color:#e8f5ee;">6</div>
+            </div>
+            <div style="flex:1;text-align:center;background:#243d2e;border-radius:12px;padding:12px;">
+                <div style="font-size:11px;color:#7aaa8a;">Percorsi:</div>
+                <div style="font-size:26px;font-weight:800;color:#e8f5ee;">7</div>
+            </div>
+        </div>
+        <button class="btn-primary" style="margin-top:8px;" onclick="navigateTo('edit_profile')">✏️ Modifica profilo</button>
+    `;
+}
+
+// ================================================================
+// PREFS
+// ================================================================
+
+function renderPrefs() {
+    const container = document.getElementById('lvBtns');
+    let html = '';
+    for (let i = 1; i <= 5; i++) {
+        html += `<button onclick="setLevel(${i})">${i}</button>`;
+    }
+    container.innerHTML = html;
+    updateHikers();
+}
+
+function updateHikers() {
+    const container = document.getElementById('hikerDisplay');
+    let html = '';
+    for (let i = 1; i <= 5; i++) {
+        html += `<span class="${i <= prefsLevel ? '' : 'dim'}">🚶</span>`;
+    }
+    container.innerHTML = html;
+}
+
+function setLevel(lv) {
+    prefsLevel = lv;
+    updateHikers();
+}
+
+function setPrefsGender(g) {
+    prefsGender = g;
+    saveState();
+}
+
+function savePrefs() {
+    const age = document.getElementById('prefsAge').value;
+    const region = document.getElementById('prefsRegion').value;
+    navigateTo('edit_profile');
+}
+
+function saveEditProfile() {
+    const interessi = document.getElementById('editInteressi').value;
+    const bio = document.getElementById('editBio').value;
+    const regione = document.getElementById('editRegione').value;
+    profileName = document.getElementById('editNameDisplay').textContent;
+    saveState();
+    navigateTo('profile');
+}
+
+// ================================================================
+// LANG
+// ================================================================
+
+function toggleLang() {
+    lang = lang === 'IT' ? 'EN' : 'IT';
+    document.querySelector('.lang-btn').textContent = lang === 'IT' ? '🇮🇹 IT' : '🇬🇧 EN';
+    renderCalendar();
+    renderEvents();
+    saveState();
+}
+
+// ================================================================
+// INIT
+// ================================================================
+
+document.addEventListener('DOMContentLoaded', detectMode);
+
+// Se l'utente sta usando Safari in standalone, rileva subito
+if (window.navigator.standalone) {
+    document.body.className = 'app-mode';
+    document.getElementById('installContent').style.display = 'none';
+    document.getElementById('appContent').style.display = 'block';
+    initApp();
+}
+</script>
+</body>
+</html>
